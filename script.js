@@ -1,7 +1,5 @@
 function addTask() {
-
     const input = document.getElementById("taskInput");
-
     const task = input.value.trim();
 
     if (task === "") {
@@ -11,7 +9,18 @@ function addTask() {
 
     const li = document.createElement("li");
 
-    li.textContent = task;
+    const taskText = document.createElement("span");
+    taskText.textContent = task;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+
+    deleteButton.addEventListener("click", function () {
+        li.remove();
+    });
+
+    li.appendChild(taskText);
+    li.appendChild(deleteButton);
 
     document.getElementById("taskList").appendChild(li);
 
