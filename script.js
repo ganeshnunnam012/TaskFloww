@@ -15,12 +15,21 @@ function addTask() {
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "Delete";
 
+    const completeButton = document.createElement("button");
+
+    completeButton.textContent = "Complete";
+
+    completeButton.addEventListener("click", function () {
+    taskText.style.textDecoration = "line-through";
+    });
+
     deleteButton.addEventListener("click", function () {
         li.remove();
     });
 
     li.appendChild(taskText);
     li.appendChild(deleteButton);
+    li.appendChild(completeButton);
 
     document.getElementById("taskList").appendChild(li);
 
